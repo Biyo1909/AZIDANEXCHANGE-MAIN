@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
 
 type Theme = "dark" | "light";
@@ -23,11 +23,11 @@ export function useApp(): AppContextValue {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   useEffect(() => {
-    const stored = (localStorage.getItem("azidan-theme") as Theme | null) || "light";
+    const stored = (localStorage.getItem("azidan-theme") as Theme | null) || "dark";
     setTheme(stored);
     document.documentElement.setAttribute("data-theme", stored);
   }, []);
@@ -51,7 +51,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <AppContext.Provider value={value}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
       <div className="pointer-events-none fixed bottom-5 right-5 z-[100] flex w-[min(360px,calc(100vw-2.5rem))] flex-col gap-2">
         <AnimatePresence initial={false}>
           {toasts.map((item) => {

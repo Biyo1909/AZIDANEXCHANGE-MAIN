@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, Activity, ShieldCheck } from "lucide-react";
+import { Activity, ArrowLeft, ShieldCheck, Moon, Sun } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { TradeTracker } from "@/components/TradeTracker";
@@ -16,36 +16,36 @@ function TrackerContent() {
   const { theme, toggleTheme } = useApp();
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b border-[var(--border)] bg-[var(--surface)]/60 backdrop-blur-xl">
-        <div className="container-x flex h-[68px] items-center justify-between">
+    <div className="experience flex min-h-screen flex-col">
+      <header className="border-b border-[var(--border)] bg-[var(--bg)]/70 backdrop-blur-xl">
+        <div className="container-x flex h-[76px] items-center justify-between">
           <BrandMark />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:text-[var(--text)]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              {theme === "dark" ? "☀" : "☾"}
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-            <Link href="/" className="btn btn-secondary px-3.5 text-xs">
+            <Link href="/" className="btn btn-secondary px-5 text-xs">
               <ArrowLeft size={14} /> Home
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="container-x flex-1 py-14 lg:py-20">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="mx-auto max-w-3xl">
-          <span className="eyebrow"><Activity size={13} /> Trade status</span>
-          <h1 className="mt-3 text-[clamp(2rem,5vw,3rem)] font-bold tracking-[-0.04em]">Track your trade.</h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
+      <main className="section-shell container-x flex-1">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="mx-auto max-w-3xl">
+          <span className="editorial-kicker"><Activity size={13} /> Trade status</span>
+          <h1 className="editorial-heading mt-5">Track your trade.</h1>
+          <p className="editorial-lead mt-5">
             Enter the reference from your confirmation screen to see where your trade is in the pipeline.
           </p>
-          <div className="panel mt-9 p-5 sm:p-7">
+          <div className="panel mt-12 p-6 sm:p-9">
             <TradeTracker initialReference={reference} />
           </div>
-          <p className="mt-6 flex items-center gap-2 text-[11px] text-[var(--muted)]">
+          <p className="mt-7 flex items-center gap-2 text-[11px] text-[var(--muted)]">
             <ShieldCheck size={14} className="text-[var(--accent)]" /> Tracking is public but shows no personal or payout details.
           </p>
         </motion.div>
@@ -57,7 +57,7 @@ function TrackerContent() {
 
 export default function TrackPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+    <Suspense fallback={<div className="experience min-h-screen bg-[var(--bg)]" />}>
       <TrackerContent />
     </Suspense>
   );

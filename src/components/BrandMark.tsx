@@ -9,24 +9,38 @@ export function BrandMark({
   showText?: boolean;
   href?: string | null;
 }) {
-  const box = size === "sm" ? "h-8 w-8 rounded-lg" : size === "lg" ? "h-12 w-12 rounded-xl" : "h-10 w-10 rounded-[10px]";
-  const icon = size === "sm" ? 16 : size === "lg" ? 24 : 20;
-  const title = size === "lg" ? "text-2xl" : size === "sm" ? "text-sm" : "text-base";
+  const mark = size === "sm" ? 26 : size === "lg" ? 38 : 32;
+  const title =
+    size === "lg" ? "text-2xl" : size === "sm" ? "text-[13px]" : "text-[15px]";
 
   const content = (
     <span className="inline-flex items-center gap-2.5">
-      <span
-        className={`${box} relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-[color-mix(in_srgb,var(--accent)_32%,transparent)] bg-[linear-gradient(145deg,var(--accent-soft),transparent)]`}
+      <svg
+        width={mark}
+        height={mark}
+        viewBox="0 0 40 40"
+        fill="none"
+        aria-hidden="true"
+        className="shrink-0"
       >
-        <svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2.5 19.5 20l-3.3-1.1L12 11.1 7.8 18.9 4.5 20 12 2.5Z" fill="var(--accent)" />
-          <path d="m12 11.1 3.3 7.8-3.3-2-3.3 2 3.3-7.8Z" fill="var(--bg)" opacity="0.75" />
-        </svg>
-      </span>
+        <circle cx="20" cy="20" r="18.5" stroke="var(--accent)" strokeOpacity="0.5" />
+        <path
+          d="M20 7.5 31.5 31h-4.6L20 16.4 13.1 31H8.5L20 7.5Z"
+          fill="var(--accent)"
+        />
+        <path d="m20 23.4 3.1 7.6h-6.2l3.1-7.6Z" fill="var(--bg)" opacity="0.85" />
+      </svg>
       {showText && (
-        <span className={`${title} flex flex-col leading-none tracking-tight`}>
-          <span className="font-extrabold">AZIDAN</span>
-          <span className="text-[0.62em] font-semibold tracking-[0.3em] text-[var(--muted)]">EXCHANGE</span>
+        <span className={`${title} flex flex-col leading-none`}>
+          <span
+            className="font-semibold uppercase tracking-[0.24em]"
+            style={{ fontFamily: "var(--font-serif)" }}
+          >
+            Azidan
+          </span>
+          <span className="mt-1 text-[0.5em] font-medium tracking-[0.42em] text-[var(--muted)]">
+            EXCHANGE
+          </span>
         </span>
       )}
     </span>
@@ -34,7 +48,11 @@ export function BrandMark({
 
   if (!href) return content;
   return (
-    <Link href={href} aria-label="AZIDAN EXCHANGE home" className="inline-flex rounded-lg transition-opacity hover:opacity-80">
+    <Link
+      href={href}
+      aria-label="AZIDAN EXCHANGE home"
+      className="inline-flex rounded-lg transition-opacity hover:opacity-75"
+    >
       {content}
     </Link>
   );

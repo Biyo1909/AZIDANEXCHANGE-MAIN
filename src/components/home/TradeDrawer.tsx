@@ -191,7 +191,7 @@ export function TradeDrawer({
       {open && (
         <div className="fixed inset-0 z-[120]" role="dialog" aria-modal="true" aria-label="Start a trade">
           <motion.div
-            className="absolute inset-0 bg-[#101828]/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/70 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

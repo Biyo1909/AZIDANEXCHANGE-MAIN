@@ -1,41 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Activity, ArrowRight } from "lucide-react";
+import { ArrowRight, Activity } from "lucide-react";
 import Link from "next/link";
 import { TradeTracker } from "@/components/TradeTracker";
 
 export function TrackSection() {
   return (
-    <section id="track" className="scroll-mt-24 border-y border-[var(--border)] bg-[var(--surface)]/45 py-16 lg:py-24">
-      <div className="container-x grid gap-9 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <span className="eyebrow"><Activity size={13} /> Trade tracking</span>
-          <h2 className="mt-3 text-[clamp(1.8rem,4vw,2.75rem)] font-bold tracking-[-0.035em]">
-            Always know where your trade stands.
+    <section id="track" className="section-shell scroll-mt-20 border-y border-[var(--border)] bg-[var(--bg-soft)]/50">
+      <div className="container-x grid gap-14 lg:grid-cols-[.85fr_1.15fr] lg:items-start lg:gap-24">
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
+          <span className="editorial-kicker"><Activity size={13} /> Trade tracking</span>
+          <h2 className="editorial-heading mt-5 max-w-md">
+            Always know where <em>your trade stands.</em>
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--muted)]">
-            Every trade moves through a visible status pipeline. Enter the reference from your confirmation screen to see
-            the latest update — no account required.
+          <p className="editorial-lead mt-5">
+            Every trade moves through a visible pipeline. Enter the reference from your confirmation screen — no account
+            required.
           </p>
-          <div className="mt-6 space-y-3">
+          <div className="mt-9 space-y-4">
             {[
               ["Pending", "Received and awaiting desk review"],
               ["Processing", "Verification and payout preparation"],
               ["Paid", "Naira sent to your payout details"],
             ].map(([label, text]) => (
-              <div key={label} className="flex items-start gap-3">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-                <p className="text-[13px]"><strong className="font-bold">{label}</strong> <span className="text-[var(--muted)]">— {text}</span></p>
+              <div key={label} className="flex items-start gap-4">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                <p className="text-[13px]"><strong className="font-semibold">{label}</strong> <span className="text-[var(--muted)]">— {text}</span></p>
               </div>
             ))}
           </div>
-          <Link href="/track" className="btn btn-ghost mt-6 px-0 text-xs">
-            Open full tracker <ArrowRight size={14} />
+          <Link
+            href="/track"
+            className="mt-10 inline-flex items-center gap-2 border-b border-[var(--border-strong)] pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)] transition hover:border-[var(--accent)]"
+          >
+            Open full tracker <ArrowRight size={13} />
           </Link>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="panel p-5 sm:p-7">
+        <motion.div initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="panel p-6 sm:p-9">
           <TradeTracker />
         </motion.div>
       </div>

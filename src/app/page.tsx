@@ -2,22 +2,21 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { AnnouncementStrip } from "@/components/home/AnnouncementStrip";
 import { CalculatorSection } from "@/components/home/CalculatorSection";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { RateTicker } from "@/components/home/RateTicker";
 import { RatesSection } from "@/components/home/RatesSection";
-import { RocketIntro } from "@/components/home/RocketIntro";
 import { SiteFooter } from "@/components/home/SiteFooter";
-import { SiteHeader } from "@/components/home/SiteHeader";
 import { TradeDrawer } from "@/components/home/TradeDrawer";
 import { TrackSection } from "@/components/home/TrackSection";
 import { TrustSection } from "@/components/home/TrustSection";
+import { useApp } from "@/components/providers";
 import { fetchJson } from "@/lib/client";
 import type { Announcement, Asset, AssetKind } from "@/lib/types";
 
 export default function HomePage() {
+  const { theme, toggleTheme } = useApp();
   const [assets, setAssets] = useState<Asset[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
@@ -77,14 +76,18 @@ export default function HomePage() {
   }, []);
 
   return (
-    <>
-      <RocketIntro />
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.15 }}>
-        <SiteHeader onStartTrade={(kind) => startTrade(kind)} />
-        <AnnouncementStrip announcements={announcements} />
+    <div className="experience">
+      <Hero
+        assets={assets}
+        announcements={announcements}
+        onStartTrade={startTrade}
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
+
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.1 }}>
+        <RateTicker assets={assets} />
         <main>
-          <Hero onStartTrade={(kind) => startTrade(kind)} assetCount={assets.length} />
-          <RateTicker assets={assets} />
           <RatesSection assets={assets} loading={loading} onTrade={(kind, assetId) => startTrade(kind, assetId)} />
           <CalculatorSection assets={assets} onTrade={(kind, assetId) => startTrade(kind, assetId)} />
           <HowItWorks />
@@ -93,6 +96,7 @@ export default function HomePage() {
         </main>
         <SiteFooter />
       </motion.div>
+
       <TradeDrawer
         open={drawerOpen}
         assets={assets}
@@ -100,6 +104,6 @@ export default function HomePage() {
         initialAssetId={prefill.assetId}
         onClose={() => setDrawerOpen(false)}
       />
-    </>
+    </div>
   );
 }
