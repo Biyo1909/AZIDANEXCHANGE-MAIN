@@ -76,6 +76,7 @@ export function Hero({
 }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const [manualTick, setManualTick] = useState(0);
   const [noticesOpen, setNoticesOpen] = useState(false);
 
   const featured = useMemo(() => {
@@ -92,6 +93,18 @@ export function Hero({
     setIndex((current) => (current >= featured.length ? 0 : current));
   }, [featured.length]);
 
+  // Auto-advance the showcase every 3 seconds. `manualTick` restarts the
+  // timer whenever someone uses an arrow or a pill, so a click never results
+  // in an immediate jump to the next asset.
+  useEffect(() => {
+    if (featured.length < 2) return;
+    const timer = setInterval(() => {
+      if (typeof document === "undefined" || document.visibilityState !== "visible") return;
+      setIndex((current) => (current + 1) % featured.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [featured.length, manualTick]);
+
   const active = featured[index] ?? featured[0] ?? FALLBACK[0];
   const next = featured[(index + 1) % featured.length] ?? FALLBACK[0];
   const palette = paletteFor(active.code);
@@ -100,6 +113,7 @@ export function Hero({
 
   const step = (direction: number) => {
     setIndex((current) => (current + direction + featured.length) % featured.length);
+    setManualTick((tick) => tick + 1);
   };
 
   return (
@@ -287,7 +301,10 @@ export function Hero({
                     key={asset.id}
                     role="tab"
                     aria-selected={assetIndex === index}
-                    onClick={() => setIndex(assetIndex)}
+                    onClick={() => {
+                      setIndex(assetIndex);
+                      setManualTick((tick) => tick + 1);
+                    }}
                     className={`asset-pill ${assetIndex === index ? "is-active" : ""}`}
                   >
                     {asset.code}
